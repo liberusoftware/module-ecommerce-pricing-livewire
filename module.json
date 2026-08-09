@@ -1,0 +1,32 @@
+{
+    "$schema": "https://schemas.liberu.dev/module/v1.json",
+    "name": "ecommerce-pricing-livewire",
+    "display_name": "Pricing Livewire",
+    "description": "Livewire 4 components presenting resolved prices, quantity breaks, compare-at savings and a merchant's price books, built on liberusoftware/ecommerce-pricing.",
+    "version": "0.1.0",
+    "category": "presentation",
+    "provider": "Liberu\\Ecommerce\\Pricing\\Livewire\\PricingLivewireServiceProvider",
+    "requires": {
+        "php": "^8.5",
+        "laravel": "^13.0",
+        "packages": {
+            "liberusoftware/module-manager": "^1.4",
+            "liberusoftware/ecommerce-pricing": "^0.1"
+        }
+    },
+    "capabilities": [
+        "ecommerce.pricing.livewire"
+    ],
+    "default_enabled": false,
+    "features": [
+        "Per-product price display reacting to quantity",
+        "Quantity break tables re-resolved per tier",
+        "Compare-at and savings display",
+        "Batch price grid resolving many products in two queries",
+        "Merchant price book index scoped to the actor's team",
+        "Full-page product pricing composition",
+        "Server-resolved price context with locked dimensions",
+        "Loading, unpriced and out-of-range states in words",
+        "Theme-overridable views and a translation catalogue"
+    ]
+}
