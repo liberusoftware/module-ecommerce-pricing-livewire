@@ -63,15 +63,14 @@ class PriceGrid extends Component
     #[Computed]
     public function prices(): array
     {
-        if ($this->productIds === []) {
-            return [];
-        }
-
         return $this->resolver()->resolveMany(
             $this->productIds,
-            // The context's own product id is irrelevant to a batch read; the
-            // first of the list keeps it a legal value without inventing one.
-            $this->contextFor($this->productIds[0]),
+            // The context's own product id is irrelevant to a batch read — the
+            // contract answers about the ids in the first argument — so the
+            // first of the list stands in, and zero when there is no list. An
+            // empty grid needs no guard here: `resolveMany([])` returns an empty
+            // array before it looks at the context at all.
+            $this->contextFor($this->productIds[0] ?? 0),
         );
     }
 
